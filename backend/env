@@ -1,0 +1,16 @@
+# Variáveis de ambiente para Firebase
+JWT_SECRET=seu-jwt-secret-super-seguro-aqui # Assina tokens de autenticação (login/logout)
+SESSION_SECRET=seu-session-secret-super-seguro-aqui # Protege cookies de sessão
+FIREBASE_DATABASE_URL=https://tccunip-f2f7a-default-rtdb.firebaseio.com
+
+# Google OAuth Configuration
+# 📖 Guia completo: docs/GOOGLE_OAUTH_SETUP.md
+# 🔗 Para obter: https://console.developers.google.com
+# 📋 Passos: Criar projeto → APIs → Credenciais → OAuth 2.0 → Copiar Client ID
+# ⚠️  Formato: termina com '.apps.googleusercontent.com'
+# 🔧 Sem essa config: modo desenvolvimento (tokens não verificados)
+GOOGLE_CLIENT_ID=98741688423-a76au93esrl3hjeojjikqara6dri4e3v.apps.googleusercontent.com.apps.googleusercontent.com
+
+# Configurações do servidor
+PORT=3000
+NODE_ENV=development
