@@ -1,6 +1,6 @@
 import React, { useEffect, type PropsWithChildren } from 'react';
 import { View, Text } from 'react-native';
-import { useAuth } from '../contexts/AuthContext';  // Trocar para hook de autenticação
+ // Trocar para hook de autenticação
 
 
 
@@ -24,22 +24,3 @@ export const NativeIcon = ({ name, color = '#6366f1', size = 24 }: { name: strin
     return <Text style={{ fontSize: size, color }}>{emoji}</Text>;
 };
 
-export const ProtectedRoute: React.FC<PropsWithChildren<{ navigationState: NavigationState, setNavigationState: (state: NavigationState) => void, styles: any }>> = ({ children, navigationState, setNavigationState, styles }) => {
-    const { user } = useAuth();
-
-    useEffect(() => {
-        if (!user && navigationState !== 'welcome') {
-            setNavigationState('welcome'); 
-        }
-    }, [user, navigationState, setNavigationState]);
-
-    if (!user) {
-        return (
-            <View style={styles.loadingContainer}>
-                <Text style={styles.loadingText}>Carregando...</Text>
-            </View>
-        );
-    }
-
-    return <>{children}</>;
-};
